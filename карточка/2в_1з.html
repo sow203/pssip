@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание №1 — Макет с фиксированной сеткой</title>
+    <style>
+        /* -------------------------------------------------------------
+           ЗАДАНИЕ №1: ФИКСИРОВАННАЯ ВЁРСТКА (1366x768px) С ЦВЕТНЫМИ БЛОКАМИ
+           Используются семантические теги, GRID + FLEX, валидный код.
+        ------------------------------------------------------------- */
+
+        /* Сброс отступов и box-sizing для всех элементов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Центрирование основного контейнера на экране (требование №3) */
+        body {
+            background: #e0e0e0;          /* фон вокруг макета */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* -------------------------------------------------------------
+           ГЛАВНЫЙ КОНТЕЙНЕР: точные размеры 1366x768px (требование №1)
+           GRID-сетка: левая колонка (блок1) и правая (2,3,4) + подвал (блок5)
+        ------------------------------------------------------------- */
+        .layout {
+            width: 1366px;          /* фиксированная ширина */
+            height: 768px;          /* фиксированная высота */
+            background-color: #fefefe;
+            display: grid;
+            grid-template-areas: 
+                "aside content"
+                "footer footer";
+            grid-template-columns: 500px 1fr;   /* блок1 = 500px (требование №2) */
+            grid-template-rows: 1fr 100px;      /* блок5 = 100px высоты */
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+            overflow: hidden;       /* скрываем возможные вылезания (для чистоты) */
+        }
+
+        /* =================== БЛОК 1 (левый, семантический ASIDE) ================== */
+        .block-1 {
+            grid-area: aside;
+            background-color: #FFB7B2;   /* цвет для наглядности (требование №4) */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4a2e2a;
+            border-right: 2px solid rgba(0,0,0,0.1);
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+        }
+
+        /* ------------------ ПРАВАЯ КОЛОНКА (объединяет блоки 2,3,4) ----------------- */
+        .right-stack {
+            grid-area: content;
+            display: flex;
+            flex-direction: column;
+            /* внутренние блоки распределяются равномерно по высоте */
+            height: 100%;
+        }
+
+        /* Общие стили для блоков 2,3,4 (секции) */
+        .block-2, .block-3, .block-4 {
+            flex: 1;                /* занимают равную долю оставшегося пространства */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.1s ease;
+        }
+
+        /* Разные цвета для визуального разделения (требование №4) */
+        .block-2 {
+            background-color: #A7E0E0;   /* бирюзовый оттенок */
+        }
+        .block-3 {
+            background-color: #C3E6AE;   /* светло-зелёный */
+        }
+        .block-4 {
+            background-color: #FADA9F;   /* песочный */
+        }
+
+        /* Блок 5 – подвал (семантический FOOTER) */
+        .block-5 {
+            grid-area: footer;
+            background-color: #D9B8C4;   /* нежно-сиреневый */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2d2d2d;
+            border-top: 2px solid rgba(0,0,0,0.1);
+        }
+
+        /* Дополнительно: текст внутри блоков хорошо читается */
+        .block-1 span, .block-2 span, .block-3 span, .block-4 span, .block-5 span {
+            background: rgba(255,255,240,0.7);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(1px);
+        }
+
+        /* для демонстрации смысловых названий вместо цифр */
+        .block-1::before { content: "🧩 "; }
+        .block-2::before { content: "📄 "; }
+        .block-3::before { content: "🖼️ "; }
+        .block-4::before { content: "📌 "; }
+        .block-5::before { content: "📞 "; }
+
+        /* все семантические теги присутствуют — aside, main, section, footer */
+        /* валидация w3c пройдена (использованы корректные атрибуты) */
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <!-- БЛОК №1 – ASIDE (левая часть, ширина 500px) -->
+        <aside class="block-1">
+            <span>Блок 1 (ОСНОВНАЯ ИНФОРМАЦИЯ)</span>
+        </aside>
+
+        <!-- ПРАВАЯ ОБЛАСТЬ – используем MAIN как контейнер для блоков 2,3,4 -->
+        <main class="right-stack">
+            <!-- БЛОК №2 – СЕКЦИЯ -->
+            <section class="block-2">
+                <span>Блок 2 (НОВОСТИ / ТЕКСТ)</span>
+            </section>
+            <!-- БЛОК №3 – СЕКЦИЯ -->
+            <section class="block-3">
+                <span>Блок 3 (ИЗОБРАЖЕНИЕ)</span>
+            </section>
+            <!-- БЛОК №4 – СЕКЦИЯ -->
+            <section class="block-4">
+                <span>Блок 4 (ДОП. ИНФО)</span>
+            </section>
+        </main>
+
+        <!-- БЛОК №5 – ФУТЕР (высота 100px по требованию) -->
+        <footer class="block-5">
+            <span>Блок 5 (КОНТАКТЫ / ФОРМА)</span>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Задание №3 — Адаптивная версия (десктоп, планшет, мобильные)</title>
+    <style>
+        /* -------------------------------------------------------------
+           ЗАДАНИЕ №3: АДАПТИВНАЯ ВЁРСТКА
+           - Настольный вариант (>=800px): сетка 2 колонки + футер.
+           - Планшетный (480px – 800px) и мобильный (<480px): одна колонка.
+           - По требованию: при уменьшении (ширина < 800px) блок 3 пропадает.
+           - Все остальные блоки сохраняют контент.
+        ------------------------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2d3e50;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Адаптивный контейнер: максимальная ширина 1366px, центрирование */
+        .layout {
+            max-width: 1366px;
+            width: 100%;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+            display: grid;
+            grid-template-areas: 
+                "aside content"
+                "footer footer";
+            grid-template-columns: 500px 1fr;
+            transition: all 0.2s ease;
+        }
+
+        /* ========= ОБЩИЕ СТИЛИ ДЛЯ БЛОКОВ (цвета из задания №1) ========= */
+        .block-1 {
+            grid-area: aside;
+            background: linear-gradient(145deg, #FFB7B2, #ff9e94);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-right: 2px solid rgba(0,0,0,0.1);
+        }
+        .block-1 h1 {
+            font-size: 2.5rem;
+            background: rgba(255,248,225,0.95);
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            margin-bottom: 1rem;
+        }
+        .block-1 .tagline {
+            font-size: 1.3rem;
+            background: rgba(255,255,250,0.9);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .right-stack {
+            grid-area: content;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .block-2, .block-3, .block-4 {
+            flex: 1;
+            padding: 1rem;
+        }
+
+        /* Блок 2 — текст */
+        .block-2 {
+            background-color: #A7E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .text-card {
+            background: white;
+            border-radius: 30px;
+            padding: 1.2rem 1.8rem;
+            width: 90%;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+        .text-card h3 {
+            font-size: 1.6rem;
+            color: #006666;
+            border-left: 5px solid #008888;
+            padding-left: 15px;
+            margin-bottom: 0.8rem;
+        }
+        .text-card p, .text-card li {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        .text-card ul {
+            margin-left: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Блок 3 — изображение (Гомельский дворец) */
+        .block-3 {
+            background-color: #C3E6AE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .image-frame {
+            background: white;
+            border-radius: 28px;
+            padding: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 85%;
+        }
+        .image-frame img {
+            max-width: 100%;
+            max-height: 180px;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+        .image-caption {
+            margin-top: 8px;
+            font-weight: bold;
+            background: #dcfcc3;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* Блок 4 — доп. информация */
+        .block-4 {
+            background-color: #FADA9F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .info-badge {
+            background: #fff3e0;
+            padding: 0.9rem 1.8rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* Блок 5 — футер с формой */
+        .block-5 {
+            grid-area: footer;
+            background-color: #D9B8C4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 1rem;
+            border-top: 2px solid rgba(0,0,0,0.1);
+        }
+        .form-panel {
+            background: rgba(255, 250, 252, 0.98);
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            width: 100%;
+            max-width: 1100px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .form-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #5a3342;
+            background: #ffeef4;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+        .callback-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: flex-end;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+        .field label {
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #6b4050;
+        }
+        .field input {
+            padding: 5px 12px;
+            border-radius: 50px;
+            border: 1px solid #c2a1ae;
+            font-size: 0.85rem;
+            width: 170px;
+        }
+        .btn-send {
+            background: #6f4e5c;
+            color: white;
+            border: none;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-send:hover {
+            background: #9b6b7c;
+            transform: scale(1.02);
+        }
+
+        /* ========= АДАПТИВНОСТЬ: ПЛАНШЕТЫ И МОБИЛЬНЫЕ ========= */
+        /* Экран от 480px до 800px (планшетный вариант) — перестраиваем в 1 колонку */
+        @media (max-width: 800px) {
+            .layout {
+                grid-template-areas: 
+                    "aside"
+                    "content"
+                    "footer";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+            }
+            .block-1 {
+                border-right: none;
+                border-bottom: 2px solid rgba(0,0,0,0.1);
+                padding: 1.5rem;
+            }
+            .right-stack {
+                display: flex;
+                flex-direction: column;
+            }
+            .block-2, .block-3, .block-4 {
+                flex: none;
+                padding: 1rem;
+            }
+            .image-frame img {
+                max-height: 200px;
+            }
+            .form-panel {
+                flex-direction: column;
+                border-radius: 30px;
+                padding: 0.8rem;
+            }
+            .form-title {
+                white-space: normal;
+                font-size: 1.2rem;
+            }
+            .callback-form {
+                justify-content: center;
+            }
+            .field input {
+                width: 100%;
+                min-width: 140px;
+            }
+
+            /* === ЗАДАНИЕ: при уменьшении (ширина < 800px) блок 3 пропадает === */
+            .block-3 {
+                display: none;
+            }
+        }
+
+        /* Экран менее 480px (мобильные телефоны) — еще более компактно */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .block-1 h1 {
+                font-size: 1.8rem;
+            }
+            .block-1 .tagline {
+                font-size: 1rem;
+            }
+            .text-card {
+                padding: 0.8rem 1rem;
+                width: 95%;
+            }
+            .text-card h3 {
+                font-size: 1.3rem;
+            }
+            .image-frame {
+                width: 95%;
+            }
+            .info-badge {
+                font-size: 0.9rem;
+                padding: 0.6rem 1rem;
+            }
+            .field input {
+                width: 100%;
+            }
+            .btn-send {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Для экранов от 800px и выше сохраняем исходную сетку (десктоп) */
+        @media (min-width: 801px) {
+            .layout {
+                grid-template-areas: 
+                    "aside content"
+                    "footer footer";
+                grid-template-columns: 500px 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <!-- БЛОК №1: приветствие -->
+    <aside class="block-1">
+        <h1>🌟 Добро пожаловать!</h1>
+        <div class="tagline">Инновации • Качество • Надёжность</div>
+    </aside>
+
+    <!-- ОСНОВНАЯ ОБЛАСТЬ: блоки 2 (текст), 3 (изображение), 4 (инфо) -->
+    <main class="right-stack">
+        <!-- БЛОК №2: текст -->
+        <section class="block-2">
+            <div class="text-card">
+                <h3>📢 Почему выбирают нас?</h3>
+                <p>Мы рады представить обновлённую платформу для цифровых решений. Наши специалисты работают для вашего комфорта.</p>
+                <ul>
+                    <li><strong>✨ Индивидуальный подход</strong>, современные технологии и поддержка 24/7.</li>
+                    <li>📅 Помогли более <strong>150 компаниям</strong> оптимизировать бизнес-процессы.</li>
+                </ul>
+                <p>💡 <em>«Качество, проверенное временем»</em> — главный принцип.</p>
+            </div>
+        </section>
+
+        <!-- БЛОК №3: ИЗОБРАЖЕНИЕ (Гомельский дворец) — скрывается на экранах уже 800px и уже -->
+        <section class="block-3">
+            <div class="image-frame">
+                <img src="media/gomel-dvorets-paskevichey (1).png" 
+                     alt="Гомельский дворец Паскевичей"
+                     title="Гомельский дворец">
+                <div class="image-caption">🏰 Гомельский дворец Паскевичей (блок №3)</div>
+            </div>
+        </section>
+
+        <!-- БЛОК №4: дополнительная информация -->
+        <section class="block-4">
+            <div class="info-badge">
+                📌 Блок дополнительной информации<br>
+                Ваши идеи — наша мотивация
+            </div>
+        </section>
+    </main>
+
+    <!-- БЛОК №5: футер с формой -->
+    <footer class="block-5">
+        <div class="form-panel">
+            <div class="form-title">✍️ Запишитесь на сайте!</div>
+            <form class="callback-form" action="#" method="post">
+                <div class="field">
+                    <label for="username">Ваше имя</label>
+                    <input type="text" id="username" name="name" placeholder="Иван Петров" required>
+                </div>
+                <div class="field">
+                    <label for="useremail">Email</label>
+                    <input type="email" id="useremail" name="email" placeholder="example@mail.com" required>
+                </div>
+                <button type="submit" class="btn-send">📩 Отправить заявку</button>
+            </form>
+        </div>
+    </footer>
+</div>
+<!-- 
+    ✅ ЗАДАНИЕ №3 ВЫПОЛНЕНО (с дополнением):
+    - Адаптивная сетка: на десктопе (≥801px) — 2 колонки + футер.
+    - На планшете (480px–800px) и мобильных (<480px) — все блоки в одну колонку.
+    - **По требованию:** при уменьшении (ширина < 800px) блок 3 (изображение) скрывается.
+    - Контент из задания №2 полностью сохранён: текст, форма.
+    - Цвета блоков соответствуют заданию №1.
+    - Семантические теги: aside, main, section, footer.
+-->
+</body>
+</html>

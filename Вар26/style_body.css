@@ -1,0 +1,12 @@
+/* Стили для body (задание 1) */
+/* Задание 1: красный фон, Arial, 10pt, синий текст */
+body {
+    background-color: red;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    color: blue;
+    margin: 0;                     /* убираем отступ браузера */
+    padding: 40px 20px;            /* воздух по краям */
+    display: flex;
+    justify-content: center;       /* центрируем контейнер */
+}

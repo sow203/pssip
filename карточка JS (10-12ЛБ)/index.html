@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вариант 6 - JavaScript Контроль</title>
+
+    <!-- Задание 1: Скрипт в Head -->
+    <script>
+        function showYear() {
+            // Получаем текущий год через объект Date
+            const currentYear = new Date().getFullYear();
+            // Выводим в диалоговое окно
+            alert("Текущий год: " + currentYear);
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Задание 1 -->
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
+        <h3>Задание 1: Объект Date</h3>
+        <button onclick="showYear()">Показать год</button>
+    </div>
+
+    <!-- Задание 2: Скрипт в Body (Цикл while) -->
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
+        <h3>Задание 2: Цикл while (n=6, итого 11 раз)</h3>
+        <script>
+            let n = 6; // Ваш вариант
+            let count = n + 5; // 11 раз
+            let i = 0;
+            let myName = "Якобчук Маргарита"; 
+            
+            while (i < count) {
+                document.write((i + 1) + ". " + myName + "<br>");
+                i++;
+            }
+        </script>
+    </div>
+
+    <!-- Задание 3: Массив из 10 элементов -->
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
+        <h3>Задание 3: Отрицательные элементы массива</h3>
+        <script>
+            // Формируем массив из 10 целых чисел
+            let numbers = [12, -5, 8, -22, 0, -3, 15, -1, 7, -10];
+            document.write("Отрицательные элементы: ");
+            for (let j = 0; j < numbers.length; j++) {
+                if (numbers[j] < 0) {
+                    document.write(numbers[j] + " ");
+                }
+            }
+        </script>
+    </div>
+
+    <!-- Задание 4: Работа с внешним файлом -->
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
+        <h3>Задание 4: Расчет по формуле (Math)</h3>
+        <!-- Подключаем внешний файл -->
+        <script src="task4.js"></script>
+        <script>
+            // Примеры расчета для разных условий
+            let res1 = calculateF(-2, 3, 5, 4); // a < 0, c != 0
+            let res2 = calculateF(2, 3, 0, 4);  // a > 0, c == 0
+            let res3 = calculateF(0, 3, 5, 4);  // остальные случаи
+
+            document.write("Результат 1 (a=-2, c=5): " + res1 + "<br>");
+            document.write("Результат 2 (a=2, c=0): " + res2 + "<br>");
+            document.write("Результат 3 (прочие): " + res3 + "<br>");
+        </script>
+    </div>
+
+    <!-- Задание 5: Строки STRING -->
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
+        <h3>Задание 5: Работа со строками</h3>
+        <script>
+            let s1 = "Якобчук"; 
+            let s2 = "Учусь в политехническом колледже";
+
+            // 1. Определение длины s1
+            let lengthS1 = s1.length;
+            // 2. Сцепление строк
+            let combined = s1 + " " + s2;
+            // 3. Преобразование s1 в верхний регистр
+            let upperS1 = s1.toUpperCase();
+
+            document.write("Длина строки S1: " + lengthS1 + "<br>");
+            document.write("Сцепление строк: " + combined + "<br>");
+            document.write("S1 в верхнем регистре: " + upperS1 + "<br>");
+        </script>
+    </div>
+
+</body>
+</html>

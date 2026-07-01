@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио-резюме Якобчук Маргариты — студентки Гродненского политехнического колледжа, группа ПЗТ-42">
+    <meta name="keywords" content="портфолио, резюме, HTML, студент, веб-разработка">
+    <meta name="author" content="Маргарита Якобчук">
+    <title>Портфолио-резюме | Маргарита Якобчук</title>
+
+    <!-- 1️⃣ Внешний файл CSS (основные стили) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 2️⃣ @import (дополнительные стили и шрифты) – внутри style -->
+    <style>
+        /* Импорт шрифтов Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;700&display=swap');
+
+        /* CSS-переменные (каскадные, используются во всех блоках) */
+        :root {
+            --primary-dark: #1a1a1a;
+            --secondary-dark: #2d2d2d;
+            --accent: #3a6ea5;
+            --light-gray: #f8f9fa;
+            --border-radius: 20px;
+            --box-shadow: 0 15px 35px rgba(0,0,0,0.05), 0 5px 12px rgba(0,0,0,0.02);
+            --transition: all 0.3s cubic-bezier(0.2, 0.95, 0.4, 1.05);
+        }
+
+        /* Дополнительные стили, которых нет во внешнем файле – демонстрация внутренней таблицы стилей */
+        body {
+            background: linear-gradient(135deg, #eaeef3 0%, #f5f7fa 100%);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(0px); /* не применяем blur, просто белый фон */
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Анимация затухания для всей страницы */
+        main {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 3️⃣ inline-стиль (пример – стилизуем один элемент напрямую) -->
+    <header style="border-bottom: 1px solid rgba(0,0,0,0.08);">
+        <h1>Маргарита Якобчук</h1>
+        <p><strong>Студентка | Будущий веб-разработчик | Творческий человек</strong></p>
+        <p>📍 Волковысский район, г.п. Красносельский | 🎓 Гродненский государственный политехнический колледж, группа ПЗТ-42 | Возраст: 17 лет</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#skills">Навыки</a></li>
+            <li><a href="#hobbies">Хобби и блюда</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#media">Медиа</a></li>
+            <li><a href="#table">Таблица</a></li>
+            <li><a href="#form">Анкета</a></li>
+            <li><a href="#links">Ссылки</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="about">
+            <h2>Обо мне</h2>
+            <p><strong>Якобчук Маргарита Денисовна</strong> — студентка 3 курса специальности <em>«Программное обеспечение информационных технологий»</em> (ПЗТ-42). Учусь в Гродненском политехническом колледже, увлекаюсь веб-технологиями и дизайном. Родилась и выросла в <u>городском поселке Красносельский</u> (Волковысский район). В свободное время <ins>создаю небольшие проекты и учусь новому</ins>.</p>
+        </section>
+
+        <section id="skills">
+            <h2>Мои навыки и компетенции</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Технические навыки</h3>
+                    <ul>
+                        <li>HTML5 / Семантическая верстка</li>
+                        <li>CSS3 (Flexbox, Grid, адаптив)</li>
+                        <li>Python (основы)</li>
+                        <li>Git / GitHub (базовые операции)</li>
+                        <li>Работа с VS Code</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Дизайн и творчество</h3>
+                    <ul>
+                        <li>Figma (прототипирование)</li>
+                        <li>Adobe Photoshop (обработка фото)</li>
+                        <li>Основы композиции и типографики</li>
+                        <li>Скетчинг / рисование</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Языки общения</h3>
+                    <ul>
+                        <li>Русский (родной)</li>
+                        <li>Белорусский (родной)</li>
+                        <li>Английский (Intermediate)</li>
+                    </ul>
+                </div>
+            </div>
+            <p><strong>Любимые языки программирования:</strong> Python, JavaScript, HTML/CSS.</p>
+        </section>
+
+        <section id="hobbies">
+            <h2>Хобби и любимые блюда</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Хобби (увлечения)</h3>
+                    <ol>
+                        <li>Рисование и скетчинг</li>
+                        <li>Фотографирование</li>
+                        <li>Чтение книг (детективы)</li>
+                        <li>Просмотр фильмов и сериалов</li>
+                        <li>Изучение веб-технологий</li>
+                    </ol>
+                </div>
+                <div class="card">
+                    <h3>Любимые блюда</h3>
+                    <ul>
+                        <li>Паста с креветками в сливочном соусе</li>
+                        <li>Суши и роллы</li>
+                        <li>Мороженое (пломбир, фисташковое)</li>
+                        <li>Тыквенный суп</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Любимые исполнители (музыка)</h3>
+                    <ul>
+                        <li>Lil Peep, Yeat, Saluki</li>
+                        <li>Montell Fish, Boulevard Depo</li>
+                        <li>Juice WRLD, Rich Amiri</li>
+                        <li>Aquakey, Coults</li>
+                    </ul>
+                    <p><strong>Любимый фильм:</strong> серия фильмов «Крик» (Scream)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Фотогалерея (из портфолио)</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="media/photo1.jpg" alt="Моя фотография" style="width:100%">
+                </div>
+                <div class="card">
+                    <img src="media/photo2.jpg" alt="Красивые места" style="width:100%">
+                </div>
+                <div class="card">
+                    <img src="media/photo3.jpg" alt="Красивые места" style="width:100%">
+                </div>
+            </div>
+        </section>
+
+        <section id="media">
+            <h2>Аудио и видеоконтент</h2>
+            <div class="media-flex">
+                <div class="media-item">
+                    <audio controls>
+                        <source src="media/c2b241eaaf1726a.mp3" type="audio/mpeg">
+                        Ваш браузер не поддерживает аудио.
+                    </audio>
+                </div>
+                <div class="media-item">
+                    <video controls poster="media/photo1.jpg">
+                        <source src="media/13482671_2732_1440_30fps.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <section id="table">
+            <h2>Таблица достижений и планов</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2">Область</th>
+                        <th colspan="2">Курс обучения</th>
+                        <th rowspan="2">Статус</th>
+                    </tr>
+                    <tr>
+                        <th>3 курс (текущий)</th>
+                        <th>4 курс (план)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Веб-разработка (HTML/CSS)</td>
+                        <td>Уверенное владение, семантика, адаптив</td>
+                        <td>Изучение фреймворков (Bootstrap, Tailwind)</td>
+                        <td>В процессе</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript / Frontend</td>
+                        <td>Основы, работа с DOM, события</td>
+                        <td>React / Vue, создание SPA</td>
+                        <td>Активно изучается</td>
+                    </tr>
+                    <tr>
+                        <td>Python / Backend</td>
+                        <td>Алгоритмы, работа с файлами</td>
+                        <td>Базы данных, фреймворки (Django)</td>
+                        <td>Начальный уровень</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"><strong>Итог:</strong> цель — получить глубокие практические навыки и стать востребованным специалистом</td>
+                        <td>Мотивация</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="form">
+            <h2>Анкета / Обратная связь</h2>
+            <form action="#" method="post">
+                <label for="fname">Имя и фамилия:</label>
+                <input type="text" id="fname" name="fname" placeholder="Маргарита Якобчук" required>
+
+                <label for="email">Email для связи:</label>
+                <input type="email" id="email" name="email" placeholder="example@mail.com">
+
+                <label for="fav_music">Ваш любимый исполнитель из списка:</label>
+                <select id="fav_music" name="fav_music">
+                    <option value="Lil Peep">Lil Peep</option>
+                    <option value="Yeat">Yeat</option>
+                    <option value="Saluki">Saluki</option>
+                    <option value="Juice WRLD">Juice WRLD</option>
+                    <option value="Coults">Coults</option>
+                </select>
+
+                <fieldset>
+                    <legend>Какой фильм ужасов вам нравится?</legend>
+                    <div class="radio-group">
+                        <input type="radio" id="scream" name="horror" value="Крик">
+                        <label for="scream">Крик</label>
+                    </div>
+                    <div class="radio-group">
+                        <input type="radio" id="other" name="horror" value="Другой">
+                        <label for="other">Другой (напишу в комментарии)</label>
+                    </div>
+                </fieldset>
+
+                <label for="message">Ваше сообщение / пожелание к портфолио:</label>
+                <textarea id="message" name="message" rows="3" placeholder="Оставьте отзыв или предложение..."></textarea>
+
+                <button type="submit">Отправить отклик</button>
+                <button type="reset">Очистить</button>
+            </form>
+        </section>
+
+        <section id="links">
+            <h2>Гиперссылки и мои ресурсы</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Внутренние переходы</h3>
+                    <ul>
+                        <li><a href="#about">Вернуться к разделу "Обо мне"</a></li>
+                        <li><a href="#skills">Перейти к навыкам</a></li>
+                        <li><a href="#table">Посмотреть таблицу</a></li>
+                        <li><a href="#form">Заполнить анкету</a></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Внешние ссылки и соцсети</h3>
+                    <ul>
+                        <li><a href="https://github.com/sow203" target="_blank" rel="noopener noreferrer">Мой GitHub (портфолио проектов)</a></li>
+                        <li><a href="https://www.instagram.com/f.ireworks.__?igsh=YWE2dGljeHZkZjgy" target="_blank" rel="noopener noreferrer">Мой Instagram (творческие работы)</a></li>
+                        <li><a href="https://validator.w3.org/" target="_blank">W3C Validator</a></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Любимые ресурсы для учёбы</h3>
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/ru/" target="_blank">MDN Web Docs</a></li>
+                        <li><a href="https://html5.validator.nu/" target="_blank">Живой валидатор HTML</a></li>
+                        <li><a href="https://www.figma.com/" target="_blank">Figma (дизайн)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="specials">
+                Специальные символы: &copy; 2026 Маргарита Якобчук | &reg; Все права защищены | &trade; Портфолио-лендинг | &hearts; HTML &amp; CSS
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Якобчук Маргарита, ПЗТ-42, Гродненский политехнический колледж</p>
+        <p>📧 Контакт: margarita.portfolio@example.com | 📱 +375 (29) 123-45-67 (учебный контакт)</p>
+        <p>🌍 Волковысский район, г.п. Красносельский | <a href="#">Наверх ↑</a></p>
+    </footer>
+</div>
+</body>
+</html>

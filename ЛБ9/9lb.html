@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Практика №9 — JS операторы, диалоги, 4 способа внедрения</title>
+    <!-- ========= СПОСОБ 1: встроенный скрипт в <head> ========= -->
+    <script>
+        console.log("✅ Способ 1: скрипт в head");
+        // Функция с оператором return
+        function multiply(a, b) {
+            return a * b;   // оператор return
+        }
+        // Глобальная переменная (для демонстрации локальных/глобальных)
+        let globalVar = "Глобальная переменная";
+    </script>
+</head>
+<body>
+    <h1>Практическая работа №9</h1>
+    <p><strong>Задание 1:</strong> 4 способа внедрения JS (смотри консоль и кнопки ниже)</p>
+
+    <!-- СПОСОБ 2: inline-обработчик события -->
+    <button onclick="alert('✅ Способ 2: inline-обработчик')">Способ 2 (onclick)</button>
+
+    <!-- СПОСОБ 3: псевдо-URL javascript: -->
+    <a href="javascript:alert('✅ Способ 3: javascript: ссылка')">Способ 3 (псевдо-URL)</a>
+
+    <!-- СПОСОБ 4: внешний скрипт через data URI (имитация отдельного файла) -->
+    <script src="data:application/javascript,console.log('✅ Способ 4: data URI скрипт'); alert('✅ Способ 4: внешний data-URI')"></script>
+
+    <hr>
+    <h2>Задание 2: все операторы JS</h2>
+    <button onclick="demoIfElse()">if/else</button>
+    <button onclick="demoSwitch()">switch</button>
+    <button onclick="demoFor()">for + break</button>
+    <button onclick="demoWhile()">while + continue</button>
+    <button onclick="demoDoWhile()">do..while</button>
+    <button onclick="demoReturn()">return</button>
+    <p id="output" style="background:#eee; padding:10px; margin-top:10px;"></p>
+
+    <hr>
+    <h2>Задание 3: диалоговые окна (alert, confirm, prompt)</h2>
+    <button onclick="demoDialogs()">Показать диалоги</button>
+
+    <script>
+        // Функция для вывода результата в <p id="output">
+        function showResult(msg) {
+            document.getElementById("output").innerHTML = msg;
+        }
+
+        // 1. if/else
+        function demoIfElse() {
+            let age = prompt("Введите возраст:");
+            if (age >= 18) {
+                showResult("✅ if/else: Доступ разрешён");
+            } else {
+                showResult("⛔ if/else: Доступ запрещён");
+            }
+        }
+
+        // 2. switch
+        function demoSwitch() {
+            let day = prompt("Введите номер дня (1-7):");
+            let dayName;
+            switch(parseInt(day)) {
+                case 1: dayName = "Понедельник"; break;
+                case 2: dayName = "Вторник"; break;
+                case 3: dayName = "Среда"; break;
+                case 4: dayName = "Четверг"; break;
+                case 5: dayName = "Пятница"; break;
+                case 6: dayName = "Суббота"; break;
+                case 7: dayName = "Воскресенье"; break;
+                default: dayName = "Неверный ввод";
+            }
+            showResult("🔹 switch: " + dayName);
+        }
+
+        // 3. for + break
+        function demoFor() {
+            let result = "";
+            for (let i = 0; i < 10; i++) {
+                if (i === 5) break;   // оператор break
+                result += i + " ";
+            }
+            showResult("🔄 for + break (остановка на 5): " + result);
+        }
+
+        // 4. while + continue
+        function demoWhile() {
+            let i = 0;
+            let result = "";
+            while (i < 5) {
+                i++;
+                if (i === 3) continue; // оператор continue (пропускаем 3)
+                result += i + " ";
+            }
+            showResult("🔄 while + continue (пропущена 3): " + result);
+        }
+
+        // 5. do..while
+        function demoDoWhile() {
+            let i = 0;
+            let result = "";
+            do {
+                result += i + " ";
+                i++;
+            } while (i < 3);
+            showResult("🔄 do..while (минимум 1 итерация): " + result);
+        }
+
+        // 6. return (используем функцию multiply, объявленную в head)
+        function demoReturn() {
+            let a = 7, b = 6;
+            let res = multiply(a, b);
+            showResult(`📦 return: ${a} * ${b} = ${res}`);
+        }
+
+        // Демонстрация диалоговых окон (alert, confirm, prompt)
+        function demoDialogs() {
+            alert("1. Это alert — информационное сообщение");
+            let userConfirmed = confirm("2. Confirm — вы хотите продолжить?");
+            if (userConfirmed) {
+                let userName = prompt("3. Prompt — введите ваше имя:", "Гость");
+                if (userName && userName.trim() !== "") {
+                    alert(`Привет, ${userName}!`);
+                    console.log(`Имя: ${userName}`);
+                } else {
+                    alert("Вы не ввели имя");
+                }
+            } else {
+                alert("Действие отменено");
+            }
+        }
+
+        // Дополнительно: демонстрация глобальной переменной (из head)
+        console.log("Глобальная переменная из head: " + globalVar);
+    </script>
+
+    <footer style="margin-top: 30px;">
+        <hr>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вариант 26 — Якобчук М.Д.</title>
+
+    <link rel="stylesheet" href="style_links.css">
+
+    <style>
+        @import url("style_body.css");
+
+        .page {
+            max-width: 500pt;              
+            width: 100%;
+        }
+        p, h5 {
+            margin: 16pt 0;                 
+        }
+
+        /* Задание 3: селектор-класс для блока увлечений */
+        .hobby-block {
+            background-color: green;        /* обязательный зелёный фон */
+            width: 200pt;
+            height: 250pt;
+            text-align: center;
+            margin: 30pt auto;
+            padding: 15pt;
+            border-radius: 16pt;            /* скруглённые уголки */
+            box-shadow: 0 8pt 20pt rgba(0,0,0,0.3); /* мягкая тень */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;                   
+            font-size: 12pt;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <!-- 1. ФИО учащегося (абзац) -->
+        <p style="font-size: 14pt; font-weight: bold;">
+            Якобчук Маргарита Денисовна
+        </p>
+
+        <!-- 2. Номер группы (h5) + внутритеговый стиль -->
+        <h5 style="text-decoration: underline; color: red; text-align: right; font-size: 12pt;">
+            ПЗТ-42
+        </h5>
+
+        <!-- 3. Увлечения (блок div) -->
+        <div class="hobby-block">
+            Смотреть фильмы<br>
+            Сериалы<br>
+            Рисование<br>
+            Фотографирование
+        </div>
+
+        <!-- 4. Ссылка скачать архив -->
+        <p style="text-align: center;">
+            <a href="archive.zip" style="
+                display: inline-block;
+                padding: 8pt 18pt;
+                background: rgba(0,0,0,0.25);
+                border-radius: 8pt;
+                font-weight: bold;
+                letter-spacing: 0.5pt;
+            ">Скачать архив</a>
+        </p>
+
+        <!-- 5. Ответ о каскадности -->
+        <p style="font-size: 10pt; background: rgba(0,0,0,0.1); padding: 10pt; border-radius: 8pt; color: #ffd;">
+            <strong>Каскадность:</strong> цвет текста задан синим в body, но для h5 переопределён красным (встроенный стиль – высший приоритет). Ссылки жёлтые из внешней таблицы, при :hover зеленеют (псевдокласс побеждает). Блок увлечений получает зелёный фон поверх красного body. Так каскад решает, чьё правило применить.
+        </p>
+
+    </div>
+</body>
+</html>

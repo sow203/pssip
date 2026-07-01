@@ -1,0 +1,11 @@
+/* Задание 4: ссылки жёлтые, при наведении зелёные */
+a {
+    color: yellow;
+    text-decoration: underline;
+    transition: all 0.2s ease;     /* плавное изменение */
+}
+a:hover {
+    color: #00e600;                /* чуть мягче зелёный */
+    text-decoration: none;
+    text-shadow: 0 0 6px rgba(0,255,0,0.5); /* лёгкое свечение */
+}

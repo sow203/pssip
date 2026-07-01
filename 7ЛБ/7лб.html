@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адаптивная модульная сетка | ЛР7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .layout {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            gap: 0;
+            width: 100%;
+            flex: 1 1 auto;
+        }
+
+        .block {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: #1e2a3a;
+            background: #f0f4f8;
+            flex: 1 1 0;
+            min-height: 120px;
+            border: 3px solid black;
+            border-radius: 0;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+            transition: all 0.2s ease;
+            padding: 20px;             
+        }
+
+        .block1  { background: #FFB7B2; }
+        .block2  { background: #B5EAD7; }
+        .block3  { background: #C7E9FF; }
+        .block4  { background: #FFD966; }
+        .block5  { background: #E0BBE4; }
+        .block6  { background: #FF9AA2; }
+        .block7  { background: #B5F0E6; }
+        .block8  { background: #FDE2A2; }
+        .block9  { background: #A2D2FF; }
+        .block10 { background: #C5E99B; }
+
+
+        @media screen and (max-width: 1024px) {
+            .row {
+                flex-wrap: wrap;
+                flex: 0 0 auto;
+            }
+            .block {
+                flex: 1 1 45%;
+                min-width: 200px;
+            }
+            .row:nth-child(2) .block,
+            .row:nth-child(3) .block {
+                flex: 1 1 100%;
+            }
+        }
+
+
+        @media screen and (max-width: 768px) {
+            .layout {
+                min-height: auto;
+            }
+
+            .row {
+                flex-wrap: wrap;
+                flex: 0 0 auto;
+            }
+
+            .block {
+                flex: 0 0 calc(50% - 0px);
+                min-height: 180px;        
+                font-size: clamp(2.5rem, 12vw, 4rem); 
+                padding: 30px;           
+                border-width: 2px;
+            }
+
+            .row:nth-child(2) .block,
+            .row:nth-child(3) .block {
+                flex: 0 0 100%;
+            }
+            .row:first-child .block:last-child,
+            .row:nth-child(4) .block:last-child {
+                flex: 0 0 100%;
+            }
+        }
+
+        .block:hover {
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <div class="row">
+        <div class="block block1">1</div>
+        <div class="block block2">2</div>
+        <div class="block block3">3</div>
+    </div>
+    <div class="row">
+        <div class="block block4">4</div>
+    </div>
+    <div class="row">
+        <div class="block block5">5</div>
+    </div>
+    <div class="row">
+        <div class="block block6">6</div>
+        <div class="block block7">7</div>
+        <div class="block block8">8</div>
+    </div>
+    <div class="row">
+        <div class="block block9">9</div>
+        <div class="block block10">10</div>
+    </div>
+</div>
+</body>
+</html>
